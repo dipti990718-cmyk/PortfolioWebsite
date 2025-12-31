@@ -1,38 +1,486 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --border: #e8edf2;
+  --brand: #1c9d73;
+  --brand-contrast: #1f51ff;
+  --danger: #ef4444;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.layout {
+  display: flex;
   min-height: 100vh;
+  background: var(--bg);
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  background: #ffffff;
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
+  padding: 18px 18px 24px;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-.App-link {
-  color: #61dafb;
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.brand-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-tier {
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-link {
+  display: block;
+  padding: 9px 12px;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 8px;
+}
+
+.nav-link:hover {
+  background: lightgrey;
+}
+
+.nav-link.active {
+  background: #e4f3ec;
+  color: var(--brand);
+}
+
+.subscriber {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e7f2ec;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.subscriber-name {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+
+.subscriber-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.content {
+  flex: 1;
+  padding: 18px 18px 28px;
+  overflow-y: auto;
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 18px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.card-icon {
+  color: var(--muted);
+}
+
+.card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.section {
+  margin-top: 22px;
+}
+
+.section-header h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(360px, 1fr));
+  gap: 18px 20px;
+}
+
+.post-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  display: grid;
+  gap: 4px;
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.post-excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.read-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 0;
+}
+
+.table-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: none;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.trail-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trail-table th,
+.trail-table td {
+  padding: 11px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.trail-table th {
+  background: #f8fafc;
+  color: #374151;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.trail-table tr:last-child td {
+  border-bottom: none;
+}
+
+.name-cell {
+  font-weight: 700;
+  text-align: left;
+}
+
+.drawdown-cell {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.table-note {
+  padding: 6px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px 10px;
+  margin-top: 10px;
+  box-shadow: none;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  font-weight: 700;
+}
+
+.chart-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.date-range {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.chart-wrapper {
+  width: 100%;
+  height: 400px;
+  margin-top: 4px;
+}
+
+.drawdown-chart {
+  height: 180px;
+}
+
+.tooltip {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 10px rgba(17, 24, 39, 0.06);
+  font-size: 13px;
+}
+
+.tooltip-date {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-focused {
+  background: var(--brand);
+}
+
+.dot-benchmark {
+  background: var(--brand-contrast);
+}
+
+.dot-drawdown {
+  background: var(--danger);
+}
+
+.notice {
+  padding: 12px 14px;
+  background: #fef9c3;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  color: #854d0e;
+  margin-bottom: 12px;
+}
+
+.notice.error {
+  background: #fef2f2;
+  border-color: #fecdd3;
+  color: #991b1b;
+}
+
+.chart-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reset-link {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.date-range {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.date-box {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  min-width: 140px;
+  background: #fff;
+}
+
+.date-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.date-value {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
   }
+
+  .nav {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    flex: 1;
+  }
+
+  .subscriber {
+    margin-top: 0;
+  }
+}
+
+/* ---------------- Subscriber box (exact match) ---------------- */
+.subscriber {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+  /* light gray background from image */
+}
+
+.subscriber .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  /* fully circular */
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.subscriber-name {
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  color: #111827;
+  display: flex;
+  justify-content: end;
+}
+
+.subscriber-meta {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+/* Optional hover effect for entire subscriber box */
+.subscriber:hover {
+  background: #f0f4f8;
 }
